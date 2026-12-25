@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Vinicius Reginatto">
+
+<title>Manual de Gestão de Dados</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="manual-gestao-dados_files/libs/clipboard/clipboard.min.js"></script>
+<script src="manual-gestao-dados_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="manual-gestao-dados_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="manual-gestao-dados_files/libs/quarto-html/popper.min.js"></script>
+<script src="manual-gestao-dados_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="manual-gestao-dados_files/libs/quarto-html/anchor.min.js"></script>
+<link href="manual-gestao-dados_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="manual-gestao-dados_files/libs/quarto-html/quarto-syntax-highlighting-097539c9c677a679040de5cb1c6a7cf9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="manual-gestao-dados_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="manual-gestao-dados_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="manual-gestao-dados_files/libs/bootstrap/bootstrap-5764c8c89a7552537b82127b1f3c2953.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article toc-left">
+<div id="quarto-sidebar-toc-left" class="sidebar toc-left">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Sumário</h2>
+   
+  <ul>
+  <li><a href="#sec-infraestrutura" id="toc-sec-infraestrutura" class="nav-link active" data-scroll-target="#sec-infraestrutura"><span class="header-section-number">1</span> Infraestrutura e fluxo de dados</a>
+  <ul class="collapse">
+  <li><a href="#sec-overview" id="toc-sec-overview" class="nav-link" data-scroll-target="#sec-overview"><span class="header-section-number">1.1</span> Visão geral</a>
+  <ul class="collapse">
+  <li><a href="#objetivos-gerais-do-projeto" id="toc-objetivos-gerais-do-projeto" class="nav-link" data-scroll-target="#objetivos-gerais-do-projeto"><span class="header-section-number">1.1.1</span> Objetivos gerais do projeto</a></li>
+  </ul></li>
+  <li><a href="#sec-fluxo-geral" id="toc-sec-fluxo-geral" class="nav-link" data-scroll-target="#sec-fluxo-geral"><span class="header-section-number">1.2</span> O fluxo geral</a></li>
+  <li><a href="#sec-fluxo-dados" id="toc-sec-fluxo-dados" class="nav-link" data-scroll-target="#sec-fluxo-dados"><span class="header-section-number">1.3</span> O fluxo de dados</a></li>
+  <li><a href="#sec-infraestrutura-dados" id="toc-sec-infraestrutura-dados" class="nav-link" data-scroll-target="#sec-infraestrutura-dados"><span class="header-section-number">1.4</span> Infraestrutura de dados</a>
+  <ul class="collapse">
+  <li><a href="#sec-dataverse" id="toc-sec-dataverse" class="nav-link" data-scroll-target="#sec-dataverse"><span class="header-section-number">1.4.1</span> Dataverse</a></li>
+  <li><a href="#sec-github" id="toc-sec-github" class="nav-link" data-scroll-target="#sec-github"><span class="header-section-number">1.4.2</span> GitHub</a></li>
+  <li><a href="#sec-catalogo" id="toc-sec-catalogo" class="nav-link" data-scroll-target="#sec-catalogo"><span class="header-section-number">1.4.3</span> Catálogo de Dados</a></li>
+  <li><a href="#sec-geoportal" id="toc-sec-geoportal" class="nav-link" data-scroll-target="#sec-geoportal"><span class="header-section-number">1.4.4</span> Mapas</a></li>
+  <li><a href="#sec-outros" id="toc-sec-outros" class="nav-link" data-scroll-target="#sec-outros"><span class="header-section-number">1.4.5</span> Outros (OneDrive, inspercidados, máquina virtual e repositório)</a></li>
+  </ul></li>
+  <li><a href="#sec-resumo" id="toc-sec-resumo" class="nav-link" data-scroll-target="#sec-resumo"><span class="header-section-number">1.5</span> Resumo</a></li>
+  </ul></li>
+  <li><a href="#sec-armazenamento" id="toc-sec-armazenamento" class="nav-link" data-scroll-target="#sec-armazenamento"><span class="header-section-number">2</span> Padrões no armazenamento e distribuição de dados</a>
+  <ul class="collapse">
+  <li><a href="#sec-hierarquia" id="toc-sec-hierarquia" class="nav-link" data-scroll-target="#sec-hierarquia"><span class="header-section-number">2.1</span> Hierarquia: catálogo, coleção e base de dados</a></li>
+  <li><a href="#sec-distribuicao-acesso" id="toc-sec-distribuicao-acesso" class="nav-link" data-scroll-target="#sec-distribuicao-acesso"><span class="header-section-number">2.2</span> Distribuição e acesso aos dados</a></li>
+  <li><a href="#sec-formatos" id="toc-sec-formatos" class="nav-link" data-scroll-target="#sec-formatos"><span class="header-section-number">2.3</span> Distribuição: formatos de arquivo</a>
+  <ul class="collapse">
+  <li><a href="#sec-dados-tabulares" id="toc-sec-dados-tabulares" class="nav-link" data-scroll-target="#sec-dados-tabulares"><span class="header-section-number">2.3.1</span> Dados tabulares</a></li>
+  <li><a href="#sec-dados-espaciais" id="toc-sec-dados-espaciais" class="nav-link" data-scroll-target="#sec-dados-espaciais"><span class="header-section-number">2.3.2</span> Dados espaciais</a></li>
+  </ul></li>
+  <li><a href="#sec-nomenclatura" id="toc-sec-nomenclatura" class="nav-link" data-scroll-target="#sec-nomenclatura"><span class="header-section-number">2.4</span> Convenções de nomenclatura</a></li>
+  <li><a href="#sec-documentacao" id="toc-sec-documentacao" class="nav-link" data-scroll-target="#sec-documentacao"><span class="header-section-number">2.5</span> Protocolos de documentação</a>
+  <ul class="collapse">
+  <li><a href="#sec-metadados-dataverse" id="toc-sec-metadados-dataverse" class="nav-link" data-scroll-target="#sec-metadados-dataverse"><span class="header-section-number">2.5.1</span> Metadados no Dataverse</a></li>
+  <li><a href="#sec-catalogacao" id="toc-sec-catalogacao" class="nav-link" data-scroll-target="#sec-catalogacao"><span class="header-section-number">2.5.2</span> Catalogação no Portal (Catálogo de Dados)</a></li>
+  <li><a href="#sec-documentacao-base" id="toc-sec-documentacao-base" class="nav-link" data-scroll-target="#sec-documentacao-base"><span class="header-section-number">2.5.3</span> Documentação da base de dados</a></li>
+  <li><a href="#sec-organizacao-arquivos" id="toc-sec-organizacao-arquivos" class="nav-link" data-scroll-target="#sec-organizacao-arquivos"><span class="header-section-number">2.5.4</span> Organização dos arquivos</a></li>
+  <li><a href="#sec-antes-entrega" id="toc-sec-antes-entrega" class="nav-link" data-scroll-target="#sec-antes-entrega"><span class="header-section-number">2.5.5</span> Antes da entrega</a></li>
+  <li><a href="#sec-casos-especiais" id="toc-sec-casos-especiais" class="nav-link" data-scroll-target="#sec-casos-especiais"><span class="header-section-number">2.5.6</span> Casos especiais</a></li>
+  </ul></li>
+  <li><a href="#sec-exemplo" id="toc-sec-exemplo" class="nav-link" data-scroll-target="#sec-exemplo"><span class="header-section-number">2.6</span> Exemplo de base de dados documentada</a></li>
+  <li><a href="#sec-conexoes" id="toc-sec-conexoes" class="nav-link" data-scroll-target="#sec-conexoes"><span class="header-section-number">2.7</span> Conexões entre pontos de acesso</a>
+  <ul class="collapse">
+  <li><a href="#sec-pacote-inspercidados" id="toc-sec-pacote-inspercidados" class="nav-link" data-scroll-target="#sec-pacote-inspercidados"><span class="header-section-number">2.7.1</span> Pacote inspercidados</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#sec-codigo" id="toc-sec-codigo" class="nav-link" data-scroll-target="#sec-codigo"><span class="header-section-number">3</span> Padrões de código e programação</a>
+  <ul class="collapse">
+  <li><a href="#sec-estrutura-pastas" id="toc-sec-estrutura-pastas" class="nav-link" data-scroll-target="#sec-estrutura-pastas"><span class="header-section-number">3.1</span> Estrutura de pastas</a>
+  <ul class="collapse">
+  <li><a href="#sec-nomenclatura-arquivos" id="toc-sec-nomenclatura-arquivos" class="nav-link" data-scroll-target="#sec-nomenclatura-arquivos"><span class="header-section-number">3.1.1</span> Nomenclatura de arquivos</a></li>
+  </ul></li>
+  <li><a href="#sec-codigo-replicavel" id="toc-sec-codigo-replicavel" class="nav-link" data-scroll-target="#sec-codigo-replicavel"><span class="header-section-number">3.2</span> Código replicável</a>
+  <ul class="collapse">
+  <li><a href="#sec-convencoes-r" id="toc-sec-convencoes-r" class="nav-link" data-scroll-target="#sec-convencoes-r"><span class="header-section-number">3.2.1</span> Convenções de código em R</a></li>
+  </ul></li>
+  <li><a href="#sec-controle-versao" id="toc-sec-controle-versao" class="nav-link" data-scroll-target="#sec-controle-versao"><span class="header-section-number">3.3</span> Controle de versão no GitHub</a>
+  <ul class="collapse">
+  <li><a href="#sec-estrutura-repositorio" id="toc-sec-estrutura-repositorio" class="nav-link" data-scroll-target="#sec-estrutura-repositorio"><span class="header-section-number">3.3.1</span> Estrutura de repositório</a></li>
+  </ul></li>
+  <li><a href="#sec-fluxo-trabalho" id="toc-sec-fluxo-trabalho" class="nav-link" data-scroll-target="#sec-fluxo-trabalho"><span class="header-section-number">3.4</span> Fluxo de trabalho ideal</a></li>
+  </ul></li>
+  <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências">Referências</a></li>
+  </ul>
+</nav>
+</div>
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Manual de Gestão de Dados</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor</div>
+    <div class="quarto-title-meta-contents">
+             <p>Vinicius Reginatto </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Data de Publicação</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">6 de dezembro de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="sec-infraestrutura" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Infraestrutura e fluxo de dados</h1>
+<section id="sec-overview" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-overview"><span class="header-section-number">1.1</span> Visão geral</h2>
+<p>O Portal Cidados tem o objetivo de <strong>divulgação científica</strong> através de <strong>narrativas visuais baseadas em dados</strong>. A frente de dados do portal tem papel central neste objetivo, servindo de apoio na curadoria, documentação, tratamento e armazenamento de bases de dados. Esta seção apresenta brevemente os principais produtos e fluxos de trabalho. Ao longo deste texto, o Portal Cidados será mencionado somente como Portal.</p>
+<div id="fig-produtos-dados" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-produtos-dados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/produtos-dados.png" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-produtos-dados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Resumo dos principais produtos de dados do Portal: (1) Histórias baseadas em dados (Dataviz); (2) repositório Insper Cidades no GitHub; (3) Catálogo de Dados no Portal; (4) Mapas no Portal.
+</figcaption>
+</figure>
+</div>
+<section id="objetivos-gerais-do-projeto" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="objetivos-gerais-do-projeto"><span class="header-section-number">1.1.1</span> Objetivos gerais do projeto</h3>
+<p><strong>Reprodutibilidade da pesquisa científica</strong></p>
+<p>A reprodutibilidade é um dos pilares da pesquisa científica moderna porque permite que outras pessoas verifiquem, testem e confirmem os resultados de um estudo. As práticas de “Ciência Aberta” foram desenvolvidas em resposta à “crise de replicabilidade”, que identificou fragilidades na produção científica. Mesmo estudos de grande prestígio sofriam com estes problemas: bases de dados inacessíveis, tratamento de dados feito em softwares privados, entre outros.</p>
+<p>A divulgação de bases de dados, de códigos de tratamento e análise de dados e de outros arquivos de replicação é um pilar central da Ciência Aberta. A FAPESP<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> destaca três elementos centrais da Ciência Aberta:</p>
+<ul>
+<li>Acesso aberto ao resultado final da pesquisa (e.g.&nbsp;artigo).</li>
+<li>Dados abertos (incluindo modelos, especificações e documentação).</li>
+<li>Processos computacionais abertos (software e algoritmos).</li>
+</ul>
+<p>O Portal, e a infraestrutura relacionada a ele, ajuda a garantir a reprodutibilidade dos estudos: os códigos ficam armazenados no GitHub (público) do Insper Cidades; a publicação fica disponível na Biblioteca Telles; os dados utilizados no estudo ficam armazenados no Dataverse (e disponíveis no Catálogo de Dados).</p>
+<p><strong>Divulgação científica</strong></p>
+<p>Um objetivo central do Portal é ampliar o alcance da pesquisa científica. As histórias de dados traduzem estudos complexos em narrativas acessíveis e permitem que tanto pesquisadores como o público em geral tenham acesso ao conhecimento produzido na academia.</p>
+<p><strong>Reuso de bases de dados relevantes</strong></p>
+<p>O trabalho de pesquisa científica depende, cada vez mais, de manipulação de bases de dados complexas. Mesmo no caso de bases de dados abertas é necessário um grande esforço de limpeza e tratamento dos dados. Após a publicação do estudo, estas bases de dados tratadas raramente ficam disponíveis, apesar da sua grande utilidade para outros pesquisadores.</p>
+<p>A divulgação de bases de dados tratadas (mesmo de dados abertos como do IBGE) tem o objetivo de facilitar a pesquisa científica, permitindo que um pesquisador já comece trabalhando com uma base de dados limpa.</p>
+</section>
+</section>
+<section id="sec-fluxo-geral" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-fluxo-geral"><span class="header-section-number">1.2</span> O fluxo geral</h2>
+<p>O fluxo tradicional de pesquisa acadêmica começa com dados brutos, que são tratados, modelados e analisados. O produto da análise é um estudo técnico ou paper acadêmico. Em linhas gerais, a frente de dados faz uma <strong>curadoria das bases de dados</strong> desse estudo: os dados ficam armazenados no Dataverse e disponíveis para consumo via Catálogo de Dados e pelo pacote inspercidados (API). Os scripts de processamento de dados ficam hospedados no GitHub.</p>
+<p>O esquema abaixo apresenta os principais produtos e onde eles ficam armazenados e disponibilizados. A compreensão do esquema fica mais fácil começando pelo trabalho acadêmico publicado. Começando com o artigo científico, queremos: 1) divulgar as bases de dados do estudo (<em>dados limpos</em>); 2) divulgar o <em>script de limpeza</em> e tratamento das bases de dados utilizadas; 3) divulgar o <em>script de análise</em> dos dados, que permite a replicação do estudo; 4) transformar os principais insights do estudo em uma narrativa visual baseada em dados (“história de dados” ou, simplesmente, “história”).</p>
+<div id="fig-fluxo-geral" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fluxo-geral-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/fluxo-geral.png" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fluxo-geral-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Esquema do fluxo de trabalho do Cidados.
+</figcaption>
+</figure>
+</div>
+<p>Os códigos de tratamento e limpeza de dados devem ser armazenados no <a href="https://github.com/inspercidades/">GitHub</a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> enquanto as bases de dados devem ser armazenadas no <a href="https://dataverse.datascience.insper.edu.br/">Dataverse do Insper</a><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>.</p>
+<p>O Portal e, especificamente, o Catálogo de Dados funciona apenas como uma interface visual que organiza e facilita o acesso aos dados. Vale notar que estas interfaces são conectadas sempre que possível e estas relações serão detalhadas ao longo do texto, i.e.&nbsp;o conjunto de dados no Dataverse contém links para o estudo original e para o repositório do GitHub; as histórias de dados fazem referência ao estudo original e contêm links para o Catálogo de Dados, e assim por diante.</p>
+</section>
+<section id="sec-fluxo-dados" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sec-fluxo-dados"><span class="header-section-number">1.3</span> O fluxo de dados</h2>
+<p>O esquema anterior resume <em>onde ficam armazenados e como podem ser acessados os dados abertos</em>: ficam armazenados no Dataverse e ficam acessíveis pelo Catálogo de Dados e pacote inspercidados. Já os fluxos internos de dados são estruturados pelos <strong>produtos de dados</strong> do Portal.</p>
+<ol type="1">
+<li><p><strong>Dataverse.</strong> O staging dos dados para compor o Dataverse envolve a seleção, documentação, padronização e criação de metadados. Essencialmente, precisamos selecionar quais bases de dados do estudo serão incluídas no Dataverse; precisamos padronizar e documentar este conjunto, segundo o protocolo que será apresentado na <a href="#sec-armazenamento" class="quarto-xref">Seção&nbsp;2</a>.</p></li>
+<li><p><strong>Mapas.</strong> O staging dos dados para a seção Mapas envolve a seleção e padronização dos dados. Essencialmente, precisamos selecionar quais conjuntos têm potencial para ser incluídos em Mapas; em geral, é necessário selecionar, transformar e agregar os dados.</p></li>
+<li><p><strong>Histórias (dataviz).</strong> Todas as visualizações de dados das histórias precisam ser alimentadas por conjuntos de dados que derivam dos dados originais do estudo. A seleção dos conjuntos é responsabilidade do designer das histórias, enquanto o trabalho de dados é adaptar-se a esta demanda. Isto inclui também mapas interativos que compõem as histórias.</p></li>
+<li><p><strong>Pipelines ou Repositórios de Dados.</strong> Cada estudo ou conjunto de dados deve estar em um repositório no GitHub. Em alguns casos o estudo original já está em um repositório (neste caso, faz-se um fork do repositório original); nos casos em que não há um repositório é necessário criar um.</p></li>
+</ol>
+<p>O esquema abaixo resume todos os fluxos de dados internos do projeto. O recebimento (ingest) e tratamento dos dados costumam ser as etapas mais simples. Quando a pesquisa está associada a um repositório no GitHub, faz-se o fork do repositório; em outros casos, os dados são recebidos via e-mail ou pasta compartilhada na nuvem. O tratamento dos dados é um passo opcional para facilitar as etapas posteriores. Isto acontece, por exemplo, quando os dados limpos do estudo estão em formato inapropriado para o trabalho (e.g.&nbsp;planilhas de Excel).</p>
+<p>A fase de <strong>staging é a etapa mais complexa do trabalho</strong>: cada produto de dados tem propósitos e restrições diferentes, que serão tratados em seções específicas adiante. O <strong>staging do Dataverse</strong> envolve padronizar (limpar e exportar em formatos pré-definidos) e documentar os dados (metadados + documentação). O <strong>staging de Mapas</strong> envolve agregações e transformações dos dados originais para gerar um layer no Mapbox segundo protocolos específicos. O <strong>staging das histórias</strong> envolve atender às demandas do designer da história. Por fim, nos casos em que não há um repositório dedicado ao estudo é preciso considerar a necessidade de se criar um.</p>
+<div id="fig-fluxo-dados" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fluxo-dados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/fluxo-dados.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fluxo-dados-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: Esquema do fluxo de dados focado nos produtos de dados (Dataverse, Mapbox, Histórias e GitHub).
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-infraestrutura-dados" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-infraestrutura-dados"><span class="header-section-number">1.4</span> Infraestrutura de dados</h2>
+<p>Esta seção descreve a infraestrutura de dados do projeto.</p>
+<section id="sec-dataverse" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="sec-dataverse"><span class="header-section-number">1.4.1</span> Dataverse</h3>
+<p>O <a href="https://dataverse.org/">Dataverse Project</a><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> é uma iniciativa criada em Harvard para apoiar o depósito, a preservação e o compartilhamento de dados científicos. Um “Dataverse” é, essencialmente, um repositório de dados, onde cada base de dados é catalogada com metadados e arquivos de documentação. Uma analogia simples é pensar em cada base de dados como um livro e o Dataverse como a biblioteca, que armazena e cataloga todos os livros. O Dataverse é especialmente útil para projetos científicos porque permite reunir, em um mesmo ambiente, os dados utilizados no estudo, seus metadados e outros arquivos relevantes como documentos de metodologia.</p>
+<p>O <a href="https://dataverse.datascience.insper.edu.br/">Dataverse do Insper</a><a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> é gerido pelo Centro de Dados e IA (CDIA) e o Portal Cidados tem um “dataverse” exclusivo chamado “Portal de Dados Urbanos”, inserido em um “dataverse” maior chamado “Cidades”<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a>. Toda base de dados deve ser incluída no Dataverse, acompanhada de metadados e documentação. O Dataverse é bastante flexível e aceita diversos formatos de arquivos. Além disso, não há restrição de tamanho dos arquivos.</p>
+<p>A equipe do Portal não publica diretamente no Dataverse. Ela prepara os arquivos, a documentação e a planilha de metadados de cada base e os entrega ao CDIA em lotes. O CDIA revisa cada lote e publica as bases. Correções em bases já publicadas, como trocar um arquivo ou ajustar um metadado, seguem o mesmo caminho.</p>
+<div id="fig-dataverse-interface" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dataverse-interface-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/dataverse-interface.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dataverse-interface-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: Interface visual do Dataverse.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-github" class="level3" data-number="1.4.2">
+<h3 data-number="1.4.2" class="anchored" data-anchor-id="sec-github"><span class="header-section-number">1.4.2</span> GitHub</h3>
+<p>O <a href="https://github.com/inspercidades/">GitHub do Insper Cidades</a><a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> reúne todos os códigos relevantes dos projetos do Insper Cidades. Alguns dos principais projetos incluem o site do Portal Cidados, o site do Observatório Nacional de Mobilidade Sustentável e o pacote inspercidados.</p>
+<p>Todos os códigos devem ser armazenados no GitHub. Códigos relacionados com replicação de pesquisa ou de pipelines devem compor seus próprios repositórios. Caso um estudo ou pesquisa já tenha seu próprio repositório, deve-se fazer um fork do repositório original.</p>
+<div id="fig-github-capa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-github-capa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/github-capa.png" class="img-fluid figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-github-capa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;5: Capa do GitHub do Insper Cidades.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-catalogo" class="level3" data-number="1.4.3">
+<h3 data-number="1.4.3" class="anchored" data-anchor-id="sec-catalogo"><span class="header-section-number">1.4.3</span> Catálogo de Dados</h3>
+<p>O Catálogo de Dados serve como a interface visual do repositório de dados do Portal. Vale reforçar que nenhuma base de dados fica armazenada no Catálogo; todas as bases de dados ficam armazenadas no Dataverse.</p>
+<p>O Catálogo segue um princípio de organização “coleção-base”, que será detalhado na <a href="#sec-armazenamento" class="quarto-xref">Seção&nbsp;2</a>. O formato do Catálogo segue um padrão convencional de sites de dados abertos: barra de pesquisa no topo; coluna lateral com filtros (tema, região e acesso); e coluna principal com cards, que trazem informações sobre as bases de dados. A classificação das bases de dados será detalhada na <a href="#sec-armazenamento" class="quarto-xref">Seção&nbsp;2</a>.</p>
+<p>Por fim, vale notar que o Catálogo não visa reproduzir dados brutos sem valor analítico adicionado. O objetivo do Catálogo é agregar valor aos dados por meio de tratamento, padronização, documentação e contextualização. Dados que podem ser encontrados facilmente em portais de dados abertos, sem qualquer tratamento adicional, não justificam inclusão no Catálogo.</p>
+<div id="fig-catalogo-amostra" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-catalogo-amostra-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/catalogo-amostra.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-catalogo-amostra-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;6: Amostra de Catálogo de Dados do Portal.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-geoportal" class="level3" data-number="1.4.4">
+<h3 data-number="1.4.4" class="anchored" data-anchor-id="sec-geoportal"><span class="header-section-number">1.4.4</span> Mapas</h3>
+<p>A seção Mapas é uma ferramenta geoespacial interativa que permite explorar dados espacialmente. Em geral, os dados estão na forma de mapas coropléticos como na imagem abaixo. O objetivo de Mapas é ser uma ferramenta exploratória e visual, que permite aos usuários enxergar as bases de dados espaciais do Portal. Nem todas as bases de dados estarão incluídas em Mapas, mas todos os dados/layers de Mapas devem estar vinculados a alguma base de dados no Catálogo.</p>
+<p>Os layers de Mapas são derivados dos “dados limpos”, presentes no Dataverse. Quase sempre será necessário combinar dados tabulares agregados com dados espaciais para montar as visualizações de Mapas.</p>
+<p>Todo o pipeline de Mapas é feito com o Mapbox. Os arquivos espaciais são armazenados no Mapbox; o styling dos mapas é feito no Mapbox Studio e a integração com o Portal é feita pelo Mapbox. O upload de layers usa a função <code>mapbox_upload()</code> do pacote utilscidados, que envia um objeto <code>sf</code> ao Mapbox Studio como tileset.</p>
+<div id="fig-geoportal-amostra" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-geoportal-amostra-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/geoportal-amostra.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-geoportal-amostra-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;7: Amostra da seção Mapas do Portal.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-outros" class="level3" data-number="1.4.5">
+<h3 data-number="1.4.5" class="anchored" data-anchor-id="sec-outros"><span class="header-section-number">1.4.5</span> Outros (OneDrive, inspercidados, máquina virtual e repositório)</h3>
+<p>O Insper oferece acesso ao OneDrive, que deve servir como local intermediário dos dados. O OneDrive é local de armazenamento de dados brutos, documentação, códigos e demais arquivos de trabalho rotineiros. Idealmente, o OneDrive <em>não deve armazenar todos os dados limpos do Portal Cidados</em>: não faz sentido sobrecarregar o armazenamento do OneDrive com bases de dados que já estão armazenadas e publicadas no Dataverse. No mesmo sentido, deve-se evitar a duplicação de bases de dados no OneDrive, para otimizar o uso do armazenamento e garantir que cada base de dados tenha uma única “fonte de verdade”.</p>
+<p>O pacote <a href="https://inspercidades.github.io/inspercidados/">inspercidados</a> funciona como uma API para o Dataverse e entrega as bases de dados limpas e prontas para análise dentro do R. O pacote está no CRAN, e a versão em desenvolvimento fica no r-universe do Insper Cidades. O pacote existe apenas para R. As funções usam a API do Dataverse como backend: <code>list_datasets()</code> busca as bases disponíveis, <code>get_dataset()</code> baixa uma base para a sessão do R e <code>cite_dataset()</code> gera a citação. Um registro de bases, lido do GitHub a cada sessão, liga cada apelido curto (e.g.&nbsp;<code>embarques_mensais</code>) ao seu DOI no Dataverse.</p>
+<p>O pacote também leva o usuário ao código que gerou cada base. A função <code>open_project()</code> mostra o estudo, lista as suas bases e abre o repositório no GitHub. A página do pacote, gerada com pkgdown, reúne a documentação das funções e tutoriais de uso.</p>
+<p>O pacote <a href="https://github.com/inspercidades/utilscidados">utilscidados</a> faz o caminho oposto: prepara as bases para publicação. As suas funções exportam os dados nos formatos aceitos, montam o dicionário de colunas, preenchem e validam a planilha de metadados e enviam layers ao Mapbox. Sempre que possível, as regras deste manual são aplicadas por essas funções; a <a href="#sec-armazenamento" class="quarto-xref">Seção&nbsp;2</a> indica quais.</p>
+<p>Além do Dataverse, o CDIA também disponibiliza máquinas virtuais e repositórios de dados com acesso a dados restritos. Há dois níveis de segurança. O mais brando permite acesso controlado via máquina virtual: pesquisadores autorizados conseguem acessar o dado no repositório, via Postgres, usando a VPN do Insper. O nível mais restrito de segurança é o da Sala Segura, que segue padrões internacionais de Trusted Research Environments. Dados do iFood, Loft, QuintoAndar e alguns dados da Motiva estão neste nível de restrição.</p>
+<p>Dados dentro da Sala Segura são catalogados no Catálogo para promover a sua divulgação e uso. Existe um acordo entre o Portal e o CDIA para disponibilizar a documentação destas bases (incluindo cobertura temporal, cobertura geográfica e dicionário de dados) e também uma versão sintética dos dados.</p>
+</section>
+</section>
+<section id="sec-resumo" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-resumo"><span class="header-section-number">1.5</span> Resumo</h2>
+<p>Em termos de armazenamento de dados e arquivos:</p>
+<ul>
+<li>Bases de dados ficam armazenadas no Dataverse do Insper.</li>
+<li>Trabalhos científicos ficam armazenados no acervo da Biblioteca Telles.</li>
+<li>Códigos ficam armazenados no GitHub do Insper Cidades.</li>
+<li>Layers e arquivos espaciais ficam armazenados no Mapbox.</li>
+</ul>
+<p>Em termos de acesso aos dados limpos:</p>
+<ul>
+<li>As bases de dados limpas ficam disponíveis para download no Dataverse.</li>
+<li>O Catálogo de Dados do Portal organiza as bases de dados e oferece links para o Dataverse.</li>
+<li>O pacote inspercidados funciona como API para o Dataverse e oferece acesso às bases de dados dentro do R.</li>
+</ul>
+<p>Em termos de acesso aos produtos de dados:</p>
+<ul>
+<li>Histórias ficam disponíveis no Portal. Bases de dados vinculadas à história são indicadas no Catálogo de Dados. Os dados ficam armazenados no Dataverse.</li>
+<li>A seção Mapas reúne os layers espaciais, relacionados aos trabalhos e às histórias.</li>
+</ul>
+</section>
+</section>
+<section id="sec-armazenamento" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Padrões no armazenamento e distribuição de dados</h1>
+<p>Esta seção define a estrutura hierárquica de organização dos dados, os formatos de arquivo adotados, as convenções de nomenclatura e os protocolos de documentação interna. Estas definições visam garantir consistência entre os conjuntos de dados, facilitar o onboarding de novos colaboradores e manter a compatibilidade com padrões internacionais de catalogação.</p>
+<section id="sec-hierarquia" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-hierarquia"><span class="header-section-number">2.1</span> Hierarquia: catálogo, coleção e base de dados</h2>
+<p>A organização dos dados do Portal Cidados é estruturada em três níveis: base de dados; coleção de dados; e catálogo de dados. Toda “base de dados” pertence a uma “coleção de dados” e o conjunto de todas as coleções forma o “catálogo de dados”.</p>
+<p>A “base de dados” é o menor elemento desta estrutura e designa a “unidade individual” de dados. Vale notar que uma mesma base de dados costuma estar distribuída em diversos formatos, i.e.&nbsp;o arquivo individual não constitui uma base de dados em si<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>. Bases de dados relacionadas são agrupadas em coleções de dados para facilitar a sua descoberta. Uma coleção de dados é, grosso modo, um conjunto de bases de dados que compartilham alguma relação temática, geográfica ou temporal. Por fim, o conjunto de todas as coleções de dados forma o catálogo de dados.</p>
+<p>Numa analogia à teoria dos conjuntos, em matemática, a base de dados é um <em>elemento</em> de um <em>subconjunto</em> (coleção de dados); a união de todos os subconjuntos é o <em>universo</em> (catálogo de dados).</p>
+<p>A hierarquia base-coleção-catálogo é usada primariamente para organização interna. Contudo, ela foi desenhada para preservar uma relação direta com o padrão internacional DCAT v3<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> (Data Catalog Vocabulary) da W3C. O DCAT v3 é o vocabulário mais adotado mundialmente para descrever catálogos de dados e serve de base para portais como o European Data Portal e o dados.gov.br.</p>
+<div id="tbl-dcat" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[18,18,64]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dcat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;1: Comparação entre taxonomia interna e categorias do Data Catalog Vocabulary (DCAT v3).
+</figcaption>
+<div aria-describedby="tbl-dcat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 64%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Nível</th>
+<th style="text-align: left;">DCAT v3</th>
+<th style="text-align: left;">Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Catálogo</td>
+<td style="text-align: left;">Catalog</td>
+<td style="text-align: left;">Abrange todas as bases de dados. No portal, corresponde à página do Catálogo de Dados.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Coleção</td>
+<td style="text-align: left;">DatasetSeries</td>
+<td style="text-align: left;">Conjunto de conjuntos de dados agrupados por semelhança temática, geográfica e/ou temporal. No portal, cada card visível ao usuário corresponde a uma coleção.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Conjunto</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Conjunto de bases de dados agrupadas em um mesmo registro no Dataverse.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Base de Dados</td>
+<td style="text-align: left;">Dataset</td>
+<td style="text-align: left;">Unidade individual de dados. Cada base de dados é publicada no Dataverse e pode estar disponível em múltiplos formatos (<em>Distribution</em>) (.csv, .parquet, etc.).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Arquivo</td>
+<td style="text-align: left;">Distribution</td>
+<td style="text-align: left;">Representação específica de uma base de dados (e.g.&nbsp;<code>distritos.gpkg</code>)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>É importante notar que a adaptação do padrão DCAT para o contexto brasileiro é recente e ainda não está plenamente difundida. Portais de referência no Brasil<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> não compartilham uma taxonomia única. O conceito de <em>DatasetSeries</em>, que corresponde à nossa “coleção”, foi introduzido apenas no DCAT v3 (2024) para resolver exatamente o problema de agrupamento de datasets relacionados.</p>
+<p>Visualmente, no Portal Cidados, a organização do Catálogo de Dados traduz intuitivamente esta hierarquia. No Portal, cada card é uma coleção e dentro de cada card há links para cada uma das bases de dados desta coleção.</p>
+<div id="fig-catalogo-cards" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-catalogo-cards-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/catalogo-cards.png" class="img-fluid figure-img" style="width:60.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-catalogo-cards-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;8: Cards no Catálogo de Dados. Cada card é uma coleção de dados com título, subtítulo e 3 tags.
+</figcaption>
+</figure>
+</div>
+<div id="fig-colecao-bases" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-colecao-bases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/colecao-bases.png" class="img-fluid figure-img" style="width:35.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-colecao-bases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;9: Bases de dados vinculadas à coleção “Embarques nas estações de Trem/Metrô operadas pela Motiva”.
+</figcaption>
+</figure>
+</div>
+<p>Um conceito intermediário útil é o de “conjunto de dados”. Cada <em>dataset</em> no Dataverse é um registro no <em>Catalog</em>: em outras palavras, é um link único no Dataverse. Em geral, cada <em>dataset</em> contém múltiplos arquivos (<em>Distribution</em>) da mesma base de dados, sendo equivalente ao nosso conceito de “base de dados”. Contudo, é perfeitamente aceitável incluir bases de dados relacionadas dentro de um mesmo <em>dataset</em>. Por exemplo, uma base com dados agregados de sinistros de trânsito em São Paulo (base de dados 1) e uma base espacial dos distritos de São Paulo (base de dados 2) podem compor um mesmo <em>dataset</em>. Para facilitar a taxonomia, definimos que todo <em>dataset</em> no Dataverse é um “conjunto de dados” que oferece distribuições de uma ou mais bases de dados. Em geral, usamos o termo “conjunto de dados” somente se o <em>dataset</em> incluir mais de uma base de dados.</p>
+<div class="box">
+<div class="box-title">
+Box 1. Definições e taxonomia
+</div>
+<ul>
+<li><strong>Base de dados</strong>: unidade individual dos dados.</li>
+<li><strong>Distribuição</strong>: formas específicas em que uma base de dados é distribuída ou disponibilizada (i.e.&nbsp;os arquivos específicos .xlsx, .csv, etc.).</li>
+<li><strong>Coleção de dados</strong>: conjunto de bases de dados agrupadas por semelhança temática, geográfica ou temporal. Cada base de dados pertence a uma coleção. Uma coleção pode conter apenas uma base de dados.</li>
+<li><strong>Catálogo de dados</strong>: conjunto de todas as bases de dados ou de todas as coleções de dados. Se uma base de dados fosse um livro, o catálogo de dados seria a biblioteca.</li>
+<li><strong>Conjunto de dados</strong>: equivalente ao registro do Dataverse; uma ou mais bases de dados oferecidas em múltiplas representações ou formatos (distribuições).</li>
+</ul>
+</div>
+</section>
+<section id="sec-distribuicao-acesso" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-distribuicao-acesso"><span class="header-section-number">2.2</span> Distribuição e acesso aos dados</h2>
+<p>Toda base de dados deve estar publicada no Dataverse do Insper, o repositório institucional de dados operado pelo CDIA. A plataforma permite o armazenamento, a documentação e a distribuição de conjuntos de dados de forma padronizada, seguindo protocolos acadêmicos de citação e reprodutibilidade.</p>
+<p>Como mencionado na <a href="#sec-infraestrutura" class="quarto-xref">Seção&nbsp;1</a>, existem diferentes locais de armazenamento e diferentes plataformas de acesso aos dados. O Dataverse armazena e permite o download dos dados. Em geral, as demais plataformas fazem algum tipo de referência ao Dataverse.</p>
+<p>O pacote utilscidados<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> aplica as regras desta seção. Ao longo do texto, indicamos quando uma regra é aplicada automaticamente por uma função do pacote. Quando uma regra não tem função correspondente, cabe a quem prepara a base verificá-la.</p>
+<p><strong>Catálogo de Dados</strong></p>
+<p>O Catálogo de Dados do Portal funciona como uma espécie de “cardápio” de links, que segue a hierarquia coleção/base para facilitar a descoberta dos dados. O Catálogo, em si, não armazena nem permite o download de dados. Sua função principal é direcionar o usuário para os links do Dataverse. Além disso, o Catálogo também está vinculado à seção Mapas, indicando quais bases de dados possuem visualizações em Mapas e levando o usuário até a visualização específica.</p>
+<p><strong>Pacote inspercidados</strong></p>
+<p>O pacote inspercidados é uma ferramenta que facilita o acesso às bases de dados, armazenadas no Dataverse, para usuários de R. O pacote, essencialmente, usa a API do Dataverse para baixar e importar os dados limpos diretamente na sessão do usuário.</p>
+<p><strong>Mapas</strong></p>
+<p>A seção Mapas não armazena dados, mas permite visualizar as bases de dados que têm atributos espaciais. Os layers, que populam a seção Mapas, não são armazenados no Dataverse e sim no Mapbox. Vale reforçar que os layers não são diretamente acessíveis para usuários finais: a base de dados que gerou o layer fica acessível publicamente no Dataverse.</p>
+<p><strong>GitHub</strong></p>
+<p>O GitHub reúne todos os códigos relevantes dos projetos de pesquisa. Em geral, os repositórios do GitHub Insper Cidades têm o formato de “pipelines de dados”. Um conjunto de scripts importa dados brutos, que são processados em dados limpos; um segundo conjunto de scripts analisa os dados limpos, produzindo modelos, gráficos e tabelas. Apesar disso, os repositórios não devem armazenar dados processados ou limpos.</p>
+</section>
+<section id="sec-formatos" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-formatos"><span class="header-section-number">2.3</span> Distribuição: formatos de arquivo</h2>
+<p>O Portal adota uma estratégia de disponibilizar os dados em múltiplos formatos para atender diferentes perfis de usuários. A escolha dos formatos equilibra três objetivos: 1) acessibilidade para usuários não técnicos; 2) eficiência de armazenamento e processamento; e 3) integração com ferramentas de análise. Os protocolos abaixo combinam exigências, boas práticas e sugestões. Vale reforçar que a distribuição da base de dados não deve confundir ou sobrecarregar o usuário final com um número excessivo de opções.</p>
+<p>Via de regra, as bases de dados devem ser distribuídas em formato “flat”, i.e.&nbsp;cada arquivo individualmente, como na imagem abaixo. Isto permite ao usuário enxergar todos os arquivos e decidir quais baixar. Quando um conjunto reúne várias bases, cada base (ou família de bases) ganha uma subpasta própria, e a documentação e os metadados ficam na raiz. A <a href="#sec-organizacao-arquivos" class="quarto-xref">Seção&nbsp;2.5.4</a> detalha as duas estruturas.</p>
+<div id="fig-dataverse-flat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dataverse-flat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/dataverse-flat.png" class="img-fluid figure-img" style="width:75.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dataverse-flat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;10: Exemplo de entrada no Dataverse com arquivos em formato “flat”.
+</figcaption>
+</figure>
+</div>
+<div id="fig-diretorio-subpastas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-diretorio-subpastas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/diretorio-subpastas.png" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diretorio-subpastas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;11: Exemplo de organização de uma base de dados complexa com subdiretórios.
+</figcaption>
+</figure>
+</div>
+<section id="sec-dados-tabulares" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="sec-dados-tabulares"><span class="header-section-number">2.3.1</span> Dados tabulares</h3>
+<p>Dados tabulares são qualquer tipo de dado em formato de tabela bidimensional. A distribuição de dados tabulares usa dois formatos legados (.csv e .xlsx) e um formato moderno (.parquet). A função <code>export_table(extension = "dataverse")</code> grava os três formatos de uma vez.</p>
+<ul>
+<li>Arquivos exportados em .csv devem seguir o padrão US, usando vírgula como separador, ponto como separador decimal e aspas duplas. Datas devem estar em formato YYYY-MM-DD. Qualquer texto com caracteres especiais deve estar em formato UTF-8. Acima de 2 milhões de linhas, o arquivo é comprimido em .csv.gz.</li>
+<li>Arquivos .xlsx devem ter formatação mínima para minimizar problemas de compatibilidade. Uma planilha do Excel comporta pouco mais de um milhão de linhas, e bases maiores não são distribuídas em .xlsx.</li>
+<li>O formato .parquet torna-se mais eficiente quando é particionado. Recomenda-se particionar o arquivo somente se os ganhos de armazenamento forem significativos<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a>.</li>
+</ul>
+<p>O formato .rds não é distribuído, porque fica restrito ao R e o .parquet já preserva os tipos das colunas. A <a href="#tbl-formatos-tabulares" class="quarto-xref">Tabela&nbsp;2</a> abaixo elenca os formatos de distribuição de dados tabulares.</p>
+<div id="tbl-formatos-tabulares" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[13,22,65]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-formatos-tabulares-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;2: Formatos de distribuição de dados tabulares.
+</figcaption>
+<div aria-describedby="tbl-formatos-tabulares-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 22%">
+<col style="width: 65%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Formato</th>
+<th style="text-align: left;">Propósito</th>
+<th style="text-align: left;">Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">.csv</td>
+<td style="text-align: left;">Acessibilidade</td>
+<td style="text-align: left;">Padrão US (separador: vírgula; decimal: ponto; aspas duplas). Acima de 2 milhões de linhas, comprimido em .csv.gz.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">.xlsx</td>
+<td style="text-align: left;">Acessibilidade</td>
+<td style="text-align: left;">Formato legível por usuários não técnicos. Não é gerado para bases acima do limite de linhas do Excel.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">.parquet</td>
+<td style="text-align: left;">Eficiência</td>
+<td style="text-align: left;">Formato colunar moderno, eficiente em armazenamento e leitura. Preserva os tipos das colunas.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Por fim, vale notar que o Dataverse tem um tratamento especial de dados tabulares. Por padrão, o Dataverse “ingere” dados tabulares por questões de eficiência do armazenamento dos dados. Isto significa que dados tabulares são tratados de forma especial na plataforma depois que são “ingeridos”.</p>
+<p>Na prática, o ponto de maior importância é o tratamento de arquivos .csv: se o arquivo estiver propriamente formatado, o Dataverse converte o arquivo .csv em um arquivo tabular (.tab) separado por <code>"\t"</code><a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a>. Para usuários do site, o Dataverse permite o download deste arquivo tanto no formato original (.csv) como no formato transformado (.tab).</p>
+</section>
+<section id="sec-dados-espaciais" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="sec-dados-espaciais"><span class="header-section-number">2.3.2</span> Dados espaciais</h3>
+<p>Dados espaciais incluem qualquer formato de dados georreferenciados com propriedade de geometria. A distribuição de dados espaciais inclui um formato “legado” (.shp), um formato para a web (.geojson) e dois formatos modernos (.gpkg e .parquet). A função <code>export_shapefile(extension = "dataverse")</code> grava os quatro. Dados espaciais exigem cuidados adicionais como padronização do EPSG: em geral, o padrão deve ser respeitar as decisões originais da pesquisa; caso seja necessário converter ou definir um EPSG, recomenda-se usar valores convencionais como 4326, 4674 ou 31983. A lista abaixo traz algumas considerações adicionais sobre dados espaciais e a <a href="#tbl-formatos-espaciais" class="quarto-xref">Tabela&nbsp;3</a> abaixo elenca os formatos de distribuição de dados espaciais.</p>
+<ul>
+<li>O formato .shp limita o nome das colunas a 10 caracteres. A função <code>export_shapefile()</code> encurta os nomes que passam do limite, e <code>build_data_dictionary(short_names = TRUE)</code> registra o nome curto de cada coluna no dicionário.</li>
+<li>O formato .shp exige um conjunto de arquivos (.shp, .shx, .dbf, .prj) para funcionar. Esses arquivos são distribuídos juntos em um único .zip, na raiz da pasta da base. Assim, o .shp é uma exceção à regra do modelo “flat”.</li>
+<li>O arquivo .geojson usa sempre o EPSG:4326, como exige o formato. Os demais formatos mantêm o CRS original da base.</li>
+<li>A manipulação de dados espaciais no R deve ser feita sempre com o pacote <code>sf</code>. Deve-se evitar geometrias vazias quando possível.</li>
+</ul>
+<div id="tbl-formatos-espaciais" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[13,17,70]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-formatos-espaciais-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;3: Formatos de distribuição de dados espaciais.
+</figcaption>
+<div aria-describedby="tbl-formatos-espaciais-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 70%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Formato</th>
+<th style="text-align: left;">Propósito</th>
+<th style="text-align: left;">Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">.shp</td>
+<td style="text-align: left;">Legado</td>
+<td style="text-align: left;">Shapefile é o formato mais difundido para dados geoespaciais. Apesar de limitado (múltiplos arquivos, limite de 2GB, nomes de campo curtos), é compatível com virtualmente todas as ferramentas GIS. Distribuído em .zip.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">.geojson</td>
+<td style="text-align: left;">Acessibilidade</td>
+<td style="text-align: left;">Arquivo de texto legível em navegadores e ferramentas web. Sempre em EPSG:4326.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">.gpkg</td>
+<td style="text-align: left;">Eficiência</td>
+<td style="text-align: left;">GeoPackage é o formato recomendado pela OGC. Arquivo único, sem limitações de tamanho, suporta múltiplas camadas e tipos de geometria.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">.parquet</td>
+<td style="text-align: left;">Eficiência</td>
+<td style="text-align: left;">GeoParquet combina a eficiência do formato colunar com dados geoespaciais. Suportado por ferramentas modernas (geopandas, arrow, sf).</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-nomenclatura" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-nomenclatura"><span class="header-section-number">2.4</span> Convenções de nomenclatura</h2>
+<p>Os nomes de arquivos de dados seguem as regras abaixo. As funções de exportação do utilscidados removem acentos, espaços e caracteres especiais do nome do arquivo.</p>
+<ul>
+<li>Usar apenas letras minúsculas, sem acentos ou caracteres especiais.</li>
+<li>Separar palavras com underscore (snake_case).</li>
+<li>O nome do arquivo deve ser descritivo e indicar o conteúdo.</li>
+<li>Evitar abreviaturas pouco intuitivas. Ex: preferir <code>bilhetagem_horaria.csv</code> a <code>blh_hr.csv</code>.</li>
+</ul>
+<p>As pastas das bases preparadas para o Dataverse seguem regras próprias.</p>
+<ul>
+<li>Separar palavras com hífen: <code>sp-mortalidade-distritos</code>, e não <code>sp_mortalidade_distritos</code>.</li>
+<li>Usar o prefixo <code>sp-</code> para bases específicas da cidade de São Paulo (<code>sp-itbi</code>, <code>sp-sinistros</code>). Bases de outras cidades ou de cobertura nacional não levam prefixo (<code>pemob</code>, <code>respira-mare</code>).</li>
+<li>Em conjuntos com várias bases, dar nomes descritivos às subpastas (<code>serie_temporal_distrito/</code>, <code>recorte_2019/</code>) e não numerá-las (<code>1-censo/</code>).</li>
+</ul>
+</section>
+<section id="sec-documentacao" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-documentacao"><span class="header-section-number">2.5</span> Protocolos de documentação</h2>
+<p>Existem três camadas de documentação dentro do projeto: 1) metadados do Dataverse; 2) metadados do Catálogo de Dados; e 3) documentação das bases de dados. Esta seção brevemente apresenta as especificidades de cada uma delas. <strong>Os metadados têm função de catalogar a base de dados</strong>, facilitando a sua descoberta e permitindo uma leitura geral das características dos dados. <strong>A documentação dos dados deve facilitar o uso da base de dados</strong>, i.e.&nbsp;deve incluir todas as informações relevantes para o uso próprio dos dados. Isto inclui, por exemplo, detalhes metodológicos, informações sobre a coleta dos dados, exemplos de uso dos dados, dicionário de variáveis, entre outros.</p>
+<p>Os metadados do Dataverse seguem princípios institucionais do Insper, desenvolvidos pelo CDIA a partir da terminologia oficial<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a>. Para o uso neste projeto, esses princípios foram adaptados e os detalhes são descritos abaixo. Estes metadados devem ser preenchidos cuidadosamente, visto que atualizações de metadados no Dataverse exigem a criação de uma nova versão da base de dados.</p>
+<p>Os metadados do Catálogo de Dados organizam as bases em coleções e também as classificam. Esta padronização é feita em uma planilha compartilhada no Google Sheets, que um script converte no arquivo JSON lido pelo Portal. Estes metadados têm o objetivo de organizar e facilitar a descoberta das bases de dados.</p>
+<p>Por fim, cada base de dados deve ter a sua própria documentação. O tipo e a necessidade de documentação adicional dependem da complexidade da base de dados. A exigência mínima é de um dicionário de colunas, que defina informações básicas sobre todas as colunas da base. No caso de um conjunto de dados complexo, que reúne múltiplas bases de dados, cada base de dados deve estar documentada. Outros arquivos de documentação como textos de apoio, definições metodológicas, detalhamento da coleta dos dados, exemplos de uso, etc. são opcionais. Conjuntos que reúnem várias bases podem exigir também um arquivo de texto (README.txt) que explique como as bases se relacionam (<a href="#sec-organizacao-arquivos" class="quarto-xref">Seção&nbsp;2.5.4</a>).</p>
+<section id="sec-metadados-dataverse" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="sec-metadados-dataverse"><span class="header-section-number">2.5.1</span> Metadados no Dataverse</h3>
+<p>Toda base de dados publicada no Dataverse deve incluir os metadados detalhados na <a href="#tbl-metadados-dataverse" class="quarto-xref">Tabela&nbsp;4</a>. Os metadados ficam em uma planilha, <code>Metadados - &lt;Título&gt;.xlsx</code>, criada a partir do modelo do Insper com <code>create_metadata_sheet()</code> e preenchida com <code>update_metadata()</code>. Antes da entrega, <code>validate_metadata()</code> aponta campos obrigatórios vazios, menos de três palavras-chave e marcadores pendentes como <code>[CONFIRMAR]</code>.</p>
+<p>Os metadados descrevem a curadoria da base. Por isso, cada campo de autoria responde a uma pergunta diferente: quem assina a base (Autor), quem produziu a informação original (Produtor), quem tratou os dados (Contribuição) e quem responde às dúvidas (Contato).</p>
+<div id="tbl-metadados-dataverse" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[22,15,63]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-metadados-dataverse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;4: Metadados das bases de dados no Dataverse.
+</figcaption>
+<div aria-describedby="tbl-metadados-dataverse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 15%">
+<col style="width: 63%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Campo</th>
+<th style="text-align: left;">Tipo</th>
+<th style="text-align: left;">Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Título</td>
+<td style="text-align: left;">Obrigatório</td>
+<td style="text-align: left;">Título da base de dados. Deve incluir o quê, onde e quando, e fazer sentido para quem chega pela busca do Dataverse sem conhecer a história. A cobertura temporal aparece entre colchetes no formato [YYYY-YYYY].</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Subtítulo</td>
+<td style="text-align: left;">Obrigatório</td>
+<td style="text-align: left;">Subtítulo da base de dados.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Descrição</td>
+<td style="text-align: left;">Obrigatório</td>
+<td style="text-align: left;">Descrição da base de dados. Deve descrever o tipo do dado (espacial, tabela) e prover um breve resumo sobre o conteúdo dos dados. No caso de dados espaciais sempre incluir o CRS/EPSG no seguinte formato: “EPSG:4326 (WGS 84)”.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Autor</td>
+<td style="text-align: left;">Obrigatório</td>
+<td style="text-align: left;">Autores do estudo que deu origem à base, sempre que houver um estudo. Sem estudo, a instituição que fez a curadoria (e.g.&nbsp;Observatório Nacional de Mobilidade Sustentável).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Contato</td>
+<td style="text-align: left;">Obrigatório</td>
+<td style="text-align: left;">Duas linhas: <a href="mailto:cidados@insper.edu.br" class="email">cidados@insper.edu.br</a> e CDIA. O endereço é da equipe, para que as dúvidas não dependam de quem preparou a base.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Palavras-chave</td>
+<td style="text-align: left;">Obrigatório</td>
+<td style="text-align: left;">Palavras-chave relacionadas à base de dados. Mínimo de 3.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Produtor</td>
+<td style="text-align: left;">Obrigatório</td>
+<td style="text-align: left;">Fonte primária dos dados. Indicar a fonte de onde os dados foram de fato obtidos: SIDRA, IBGE e SEADE são respostas diferentes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cobertura Geográfica</td>
+<td style="text-align: left;">Obrigatório</td>
+<td style="text-align: left;">Informação sobre a cobertura geográfica da base de dados. Formato: Brasil, UF, cidade.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cobertura Temporal</td>
+<td style="text-align: left;">Obrigatório</td>
+<td style="text-align: left;">Informação sobre a cobertura temporal da base de dados. Em geral, formato “Start date: YYYY-MM-DD ; End date: YYYY-MM-DD”, mas pode variar segundo a frequência dos dados.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Publicação Relacionada</td>
+<td style="text-align: left;">Se aplicável</td>
+<td style="text-align: left;">Citação do estudo relacionado, em formato APA, e o link para a publicação. Os dois campos são preenchidos juntos.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Materiais relacionados</td>
+<td style="text-align: left;">Se aplicável</td>
+<td style="text-align: left;">Link para o repositório público com o código de replicação, apontando para a raiz do repositório. Repositórios privados ficam de fora, porque o visitante do Dataverse recebe um erro 404.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RelatedDataset</td>
+<td style="text-align: left;">Se aplicável</td>
+<td style="text-align: left;">Link para dataset relacionado no Dataverse.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Contribuição</td>
+<td style="text-align: left;">Opcional</td>
+<td style="text-align: left;">Pessoas que trataram os dados, com o papel de cada uma segundo os papéis do Dataverse (e.g.&nbsp;Data Collector, Data Curator).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Idioma</td>
+<td style="text-align: left;">Opcional</td>
+<td style="text-align: left;">Idioma da base de dados.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-catalogacao" class="level3" data-number="2.5.2">
+<h3 data-number="2.5.2" class="anchored" data-anchor-id="sec-catalogacao"><span class="header-section-number">2.5.2</span> Catalogação no Portal (Catálogo de Dados)</h3>
+<p>Toda base de dados deve ser catalogada no arquivo de controle interno preenchendo os campos elencados na <a href="#tbl-campos-catalogo" class="quarto-xref">Tabela&nbsp;5</a>. Vale reforçar que todos os campos são de preenchimento obrigatório. O campo “tema” deve, preferencialmente, ser exclusivo, i.e.&nbsp;cada coleção deve possuir apenas um tema; caso uma coleção abranja múltiplos temas deve-se preferir a categoria “Multidisciplinar e Transversal”.</p>
+<div id="tbl-campos-catalogo" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[28,72]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-campos-catalogo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabela&nbsp;5: Campos de catalogação no Catálogo de Dados.
+</figcaption>
+<div aria-describedby="tbl-campos-catalogo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 72%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Campo</th>
+<th style="text-align: left;">Regra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Título da coleção</td>
+<td style="text-align: left;">Deve conter a cobertura temporal quando relevante. Ex: Imposto sobre Transmissão de Bens Imóveis (ITBI) [2006-2025].</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Subtítulo da coleção</td>
+<td style="text-align: left;">Breve descrição do conteúdo da coleção.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Título da base</td>
+<td style="text-align: left;">Título descritivo da base de dados individual. Deve conter a cobertura temporal quando relevante</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Subtítulo da base</td>
+<td style="text-align: left;">Descrição complementar da base.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Descrição da base (card)</td>
+<td style="text-align: left;">Texto descritivo sobre o conteúdo, fonte e metodologia.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tema (tag)</td>
+<td style="text-align: left;">Um de: Clima e Meio Ambiente, Educação, Habitação e Mercado Imobiliário, Mobilidade, Saúde, Trabalho e Renda, Multidisciplinar e Transversal.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Região (tag)</td>
+<td style="text-align: left;">Cobertura geográfica (e.g.&nbsp;cidade, estado, Brasil, etc.).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Acesso (tag)</td>
+<td style="text-align: left;">Um de: Disponível para download OU Sala segura do Insper.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Palavras-chave (card)</td>
+<td style="text-align: left;">3 a 5 palavras-chave. Priorizar o uso de palavras-chave já consolidadas em bases publicadas.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-documentacao-base" class="level3" data-number="2.5.3">
+<h3 data-number="2.5.3" class="anchored" data-anchor-id="sec-documentacao-base"><span class="header-section-number">2.5.3</span> Documentação da base de dados</h3>
+<p>Cada base de dados deve ser acompanhada de um dicionário de colunas, gerado com <code>build_data_dictionary()</code> a partir dos arquivos que serão entregues, e não da fonte original. Assim, o dicionário descreve o que de fato foi publicado. Definimos três níveis de documentação: mínima, estendida e completa.</p>
+<p><strong>Documentação mínima</strong> (obrigatória para toda base de dados)</p>
+<ul>
+<li>Nome das colunas.</li>
+<li>Tipo/classe das colunas (numérico, data, texto, etc.).</li>
+<li>Descrição das colunas.</li>
+<li>Cobertura geográfica.</li>
+<li>Cobertura temporal.</li>
+<li>CRS (quando for relevante).</li>
+</ul>
+<p><strong>Documentação estendida</strong> (recomendada quando relevante)</p>
+<ul>
+<li>Valores únicos ou frequentes (e.g.&nbsp;variável “dia da semana” → “segunda, quarta, sexta”).</li>
+<li>Contagem de valores ausentes.</li>
+<li>Estatísticas descritivas.</li>
+</ul>
+<p><strong>Documentação completa</strong> (ideal para bases de dados consolidadas)</p>
+<ul>
+<li>Documentação das colunas conforme descrito acima.</li>
+<li>Arquivo de texto com metodologia de geração dos dados OU link para artigo/código relevante.</li>
+<li>Dicionário de variáveis, chave de variáveis, esquema de variáveis, quando relevante.</li>
+</ul>
+</section>
+<section id="sec-organizacao-arquivos" class="level3" data-number="2.5.4">
+<h3 data-number="2.5.4" class="anchored" data-anchor-id="sec-organizacao-arquivos"><span class="header-section-number">2.5.4</span> Organização dos arquivos</h3>
+<p>Uma base com uma única tabela segue o formato “flat”. O dicionário leva o nome da base com o prefixo <code>dict_</code>, e a planilha de metadados fica ao lado dos dados.</p>
+<pre class="text"><code>sp-itbi/
+├── itbi.csv
+├── itbi.xlsx
+├── itbi.parquet
+├── dict_itbi.xlsx
+└── Metadados - &lt;Título&gt;.xlsx</code></pre>
+<p>Um conjunto com várias bases ganha uma subpasta por base (ou família de bases). O dicionário vira um único <code>Documentacao.xlsx</code>, com uma aba por base, e a planilha de metadados fica sempre na raiz.</p>
+<pre class="text"><code>sp-mortalidade-distritos/
+├── Documentacao.xlsx
+├── Metadados - &lt;Título&gt;.xlsx
+├── README.txt
+├── serie_temporal_distrito/
+│   └── ...
+└── distritos/
+    └── ...</code></pre>
+<p>O <code>README.txt</code> é obrigatório quando o dicionário não basta para entender como as bases se relacionam: chaves de junção com nomes diferentes, tabelas em formato longo, geometrias compartilhadas entre tabelas. O arquivo é bilíngue, com o texto em inglês seguido da versão em português, e cobre a estrutura das pastas, a lógica da divisão das bases e um exemplo curto de junção em R. A função <code>write_dataset_readme()</code> gera o esqueleto do arquivo. Bases com uma única tabela não precisam de README.</p>
+<p>Arquivos adicionados à mão, como PDFs de metodologia, ficam na raiz da pasta. Quando há vários do mesmo tipo, vão para uma subpasta com underscore no início do nome (<code>_metodologia/</code>).</p>
+</section>
+<section id="sec-antes-entrega" class="level3" data-number="2.5.5">
+<h3 data-number="2.5.5" class="anchored" data-anchor-id="sec-antes-entrega"><span class="header-section-number">2.5.5</span> Antes da entrega</h3>
+<p>Antes de entregar um lote ao CDIA, cada base passa pela lista abaixo.</p>
+<ul>
+<li>Os scripts de exportação e de documentação rodam do início ao fim, nesta ordem, sem erros.</li>
+<li><code>validate_metadata()</code> não aponta pendências, e os campos alterados aparecem na planilha de metadados.</li>
+<li>Cada shapefile tem o seu .zip, testado com <code>unzip -t</code>, e não sobra a pasta com os arquivos soltos.</li>
+<li>A pasta não contém arquivos do sistema, como <code>.DS_Store</code>.</li>
+<li>Se uma pasta foi renomeada, nenhum script ou mensagem cita o nome antigo.</li>
+</ul>
+</section>
+<section id="sec-casos-especiais" class="level3" data-number="2.5.6">
+<h3 data-number="2.5.6" class="anchored" data-anchor-id="sec-casos-especiais"><span class="header-section-number">2.5.6</span> Casos especiais</h3>
+<p><strong>Versionamento de Dados</strong></p>
+<p>Quando uma base de dados é atualizada, a versão anterior deve ser substituída no Dataverse. O Dataverse mantém histórico de versões automaticamente. Em casos em que a atualização envolve mudanças metodológicas significativas (e.g.&nbsp;alteração na forma de cálculo de um indicador), deve-se registrar a mudança na documentação e, quando relevante, manter as duas versões disponíveis, i.e.&nbsp;deve-se criar uma nova entrada no Dataverse para esta base de dados.</p>
+<p><strong>Dados Geoespaciais</strong></p>
+<p>Dados geoespaciais exigem atenção adicional quanto ao Sistema de Referência de Coordenadas (CRS). Quando possível, padronizar para EPSG:4326 (WGS 84), EPSG:4674 (SIRGAS 2000) ou EPSG:31983 (SIRGAS 2000 / UTM 23S), documentando a escolha. A documentação deve incluir, além dos campos padrão, informações sobre o CRS.</p>
+<p><strong>Coleção com Base Única</strong></p>
+<p>Em alguns casos, uma coleção pode conter uma única base de dados. Isto é aceitável e não viola a hierarquia proposta. A coleção continua servindo como unidade de organização e de apresentação no portal. No futuro, novas bases podem ser adicionadas à coleção.</p>
+</section>
+</section>
+<section id="sec-exemplo" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-exemplo"><span class="header-section-number">2.6</span> Exemplo de base de dados documentada</h2>
+<p>O exemplo abaixo ilustra como uma base de dados deve ser catalogada e documentada, seguindo todos os padrões descritos nesta seção. O caso de referência é a base de bilhetagem de embarques em estações de trem/metrô da Motiva. Vale reforçar que, no Catálogo, estamos definindo e organizando a coleção, enquanto no Dataverse estamos classificando a base de dados.</p>
+<p><strong>No Portal (Catálogo de Dados):</strong></p>
+<ul>
+<li><strong>Título da coleção:</strong> Embarques nas Estações de Trem/Metrô operadas pela Motiva [2012-2025].</li>
+<li><strong>Subtítulo da coleção:</strong> Total de embarques por estação de trem/metrô dos sistemas operados pela Motiva. Dados incluem Metrô Bahia, ViaQuatro, ViaMobilidade (Linhas 5, 8 e 9) e VLT Carioca.</li>
+<li><strong>Filtros:</strong> Mobilidade, Brasil, Disponível para download</li>
+<li><strong>Palavras-chave:</strong> transporte público, demanda de passageiros, metrô, VLT, integração de modais</li>
+<li><strong>Título da base de dados:</strong> Embarques a cada hora (horários) nas estações [2012-2025]</li>
+<li><strong>Subtítulo da base de dados:</strong> Embarques diários por hora do dia e estação de trem/metrô dos sistemas operados pela Motiva. Dados incluem Metrô Bahia, ViaQuatro e VLT Carioca.</li>
+</ul>
+<p><strong>No Dataverse (base):</strong></p>
+<ul>
+<li><strong>Título:</strong> Embarques Horários por Estação de Trem/Metrô [2012-2025]</li>
+<li><strong>Subtítulo:</strong> Embarques diários por hora do dia e estação de trem/metrô dos sistemas operados pela Motiva</li>
+<li><strong>Descrição:</strong> Embarques diários por hora do dia e estação de trem/metrô dos sistemas operados pela Motiva. Dados incluem Metrô Bahia, ViaQuatro e VLT Carioca.</li>
+<li><strong>Autor:</strong> Observatório Nacional de Mobilidade Sustentável (Insper)</li>
+<li><strong>Contato:</strong> <a href="mailto:cidados@insper.edu.br" class="email">cidados@insper.edu.br</a>; CDIA</li>
+<li><strong>Palavras-chave:</strong> Mobilidade urbana; Transporte público; Transporte Ferroviário; Transporte Metroviário; Metrô</li>
+<li><strong>Produtor (fonte):</strong> Motiva</li>
+<li><strong>Cobertura temporal:</strong> 2012-01-01 a 2025-04-30</li>
+<li><strong>Cobertura geográfica:</strong> Brasil</li>
+<li><strong>Arquivos:</strong>
+<ul>
+<li><code>bilhetagem_horaria.csv</code>, <code>bilhetagem_horaria.xlsx</code> e <code>bilhetagem_horaria.parquet</code></li>
+<li><code>dict_bilhetagem_horaria.xlsx</code></li>
+<li><code>Metadados - Embarques Horários por Estação de Trem-Metrô.xlsx</code></li>
+</ul></li>
+</ul>
+</section>
+<section id="sec-conexoes" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="sec-conexoes"><span class="header-section-number">2.7</span> Conexões entre pontos de acesso</h2>
+<p>O Portal oferece diversas conexões entre as bases de dados limpas e os scripts. No Portal, todas as bases de dados são centralizadas no Catálogo. Ao final de cada história, deve-se incluir o link para as coleções ou bases de dados relacionadas<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a>. A seção Mapas e o Catálogo também são conectados: as bases de dados ou coleções que foram fontes para layers são sinalizadas e o vínculo é feito no Portal.</p>
+<p>Cada base é publicada uma única vez no Dataverse, e as histórias fazem referência a ela. As histórias não ganham uma coleção própria no Dataverse, e uma base usada por duas histórias não é publicada duas vezes. Assim, cada base mantém o seu DOI e os seus metadados e pode ser citada por várias histórias. O agrupamento por história acontece no Portal, e não no Dataverse.</p>
+<p>O esquema abaixo resume as conexões entre os produtos de dados do Portal, enfatizando onde estão os dados.</p>
+<div id="fig-conexoes-produtos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-conexoes-produtos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/conexoes-produtos.png" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-conexoes-produtos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;12: Conexões entre os produtos de dados do Portal.
+</figcaption>
+</figure>
+</div>
+<section id="sec-pacote-inspercidados" class="level3" data-number="2.7.1">
+<h3 data-number="2.7.1" class="anchored" data-anchor-id="sec-pacote-inspercidados"><span class="header-section-number">2.7.1</span> Pacote inspercidados</h3>
+<p>O pacote inspercidados conecta o R à API do Dataverse para facilitar o consumo das bases de dados limpas do Portal. Além das bases de dados, o pacote também dá acesso aos repositórios que geram as bases de dados (no GitHub), por meio de <code>open_project()</code>. Os scripts de tratamento de dados devem, quando possível, ser compatíveis com a estrutura padronizada do Insper Cidades, descrita em mais detalhes na <a href="#sec-codigo" class="quarto-xref">Seção&nbsp;3</a>.</p>
+<p>O pacote liga cada base a um registro, que guarda o DOI, as bases contidas no conjunto (recursos) e os formatos disponíveis. Ao baixar uma base, o usuário escolhe primeiro o recurso e depois o formato; sem essa escolha, o pacote usa o padrão do registro e prefere formatos que preservam os tipos das colunas, como .parquet e .gpkg, a .csv e .xlsx. Uma base nova no Dataverse só fica disponível no pacote depois de entrar no registro, que o pacote lê do GitHub a cada sessão.</p>
+<p>Além do inspercidados, o pacote insperplot define a identidade visual padrão para gráficos produzidos pelo Insper Cidades, incluindo paletas de cores baseadas na identidade visual do Insper. Todos os gráficos e visualizações produzidos pela equipe devem utilizar este pacote quando relevante.</p>
+</section>
+</section>
+</section>
+<section id="sec-codigo" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Padrões de código e programação</h1>
+<p>Esta seção define os padrões de organização de pastas, nomenclatura de arquivos e convenções de código. O objetivo é garantir reprodutibilidade, facilitar a colaboração e permitir que novos integrantes da equipe compreendam rapidamente a estrutura do projeto. Estes protocolos são relevantes na organização de repositórios no GitHub e, eventualmente, no apoio a pesquisadores.</p>
+<p>O projeto Cidados trabalha, primariamente, com trabalhos técnicos e acadêmicos rigorosos. Neste sentido, os padrões de código e programação têm o objetivo de sustentar este rigor. Os códigos que processam os dados e que montam as análises dos estudos ficam abertos no GitHub; eventualmente, parte destes códigos pode sustentar um pipeline independente focado somente em uma base de dados.</p>
+<p>O código tem a finalidade de garantir a reprodutibilidade do estudo. Neste sentido, é importante apoiar, quando possível, a melhoria do código. A intenção desta melhoria deve sempre guiar-se pelo princípio de tornar o código mais resiliente e robusto; questões de eficiência e velocidade de processamento devem ser secundárias.</p>
+<section id="sec-estrutura-pastas" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="sec-estrutura-pastas"><span class="header-section-number">3.1</span> Estrutura de pastas</h2>
+<p>Cada fluxo de dados deve seguir uma estrutura de pastas padronizada. A estrutura abaixo é uma possível referência para repositórios de dados. Não é necessário copiar esta estrutura. O importante é sempre ter uma divisão entre dados brutos (ou entregues pelos pesquisadores) e os dados limpos, em seus diferentes formatos.</p>
+<pre class="text"><code>nome_do_projeto/
+├── R/                    # Scripts em R
+│   ├── 01_import.R       # Importação dos dados brutos
+│   ├── 02_clean.R        # Limpeza e padronização
+│   ├── 03_transform.R    # Transformações e cálculos
+│   └── 04_export.R       # Exportação para múltiplos formatos
+├── data-raw/             # Dados brutos
+├── data/                 # Dados tratados
+├── docs/                 # Documentação
+├── output/               # Saídas (gráficos, relatórios)
+└── README.md             # Descrição do projeto</code></pre>
+<section id="sec-nomenclatura-arquivos" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="sec-nomenclatura-arquivos"><span class="header-section-number">3.1.1</span> Nomenclatura de arquivos</h3>
+<p>A nomenclatura de arquivos de código deve seguir um padrão que comunique o conteúdo e a ordem de execução. As regras gerais são:</p>
+<ul>
+<li>Prefixo numérico para scripts sequenciais: <code>01_import.R</code>, <code>02_clean.R</code>.</li>
+<li>Funções auxiliares em arquivos separados, sem prefixo numérico: <code>utils.R</code>, <code>helpers.R</code>.</li>
+<li>Nomes descritivos que indiquem a operação: preferir <code>03_calcular_indicadores.R</code> a <code>03_indicadores.R</code>.</li>
+</ul>
+</section>
+</section>
+<section id="sec-codigo-replicavel" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-codigo-replicavel"><span class="header-section-number">3.2</span> Código replicável</h2>
+<p>Não existe um consenso sobre o que seria um código replicável e manter um código funcional durante longos períodos é um desafio substancial. Ainda assim, existem várias boas práticas consolidadas que ajudam a tornar um código mais robusto. Em essência, um script por si só não é replicável. Precisamos, no mínimo, sinalizar quais as <em>versões dos softwares e pacotes foram usadas</em> (e também que estes softwares e pacotes continuem funcionando no futuro).</p>
+<p>Neste sentido, podemos montar as seguintes boas práticas como sugestões:</p>
+<ol type="1">
+<li>Processamento de dados e estimação de modelos devem ser feitos usando código de programação em linguagens abertas como R ou Python.</li>
+<li>O código deve ser documentado e testado; deve também ser de livre acesso.</li>
+<li>Os pacotes utilizados devem ser fáceis de encontrar e de instalar. Sempre preferir o uso de pacotes consolidados.</li>
+<li>Deve-se manter o controle de todas as versões de todos os pacotes utilizados.</li>
+<li>Idealmente, o pipeline inteiro deve funcionar e ser executado em um sistema operacional aberto.</li>
+</ol>
+<p>Idealmente, todos os dados necessários para replicar o estudo também devem ser abertos. O Cidados almeja alcançar este tipo de abertura sempre que possível. Por fim, o trabalho acadêmico, vinculado ao código, também deve ser aberto.</p>
+<section id="sec-convencoes-r" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="sec-convencoes-r"><span class="header-section-number">3.2.1</span> Convenções de código em R</h3>
+<p>Atualmente, o R é a linguagem mais utilizada nos fluxos de dados do Insper Cidades. As convenções abaixo visam padronizar o código para facilitar a leitura, a manutenção e a colaboração entre membros da equipe.</p>
+<ul>
+<li>Seguir o <em>tidyverse style guide</em> como referência principal.</li>
+<li>Se for usar funções do tidyverse (dplyr, tidyr, readr, etc.), sempre preferir sintaxes modernas (i.e.&nbsp;evitar funções defasadas como <code>mutate_if</code>, <code>summarise_at</code>, etc.).</li>
+<li>Evitar nomes genéricos como <code>df</code>, <code>dados</code>, <code>x</code>. Preferir nomes descritivos que indiquem o conteúdo do objeto.</li>
+<li>Usar o operador pipe <code>|&gt;</code> (nativo do R 4.1+) para encadear operações.</li>
+<li>Documentar seções do código com comentários em português, usando o formato de seção do RStudio: <code># Seção ----</code>. (Ctrl + Shift + R ou Cmd + Shift + R).</li>
+<li>Linhas com no máximo 80 caracteres.</li>
+</ul>
+<p>Além de facilitar a leitura do código, vale reforçar algumas boas práticas de programação e reprodutibilidade científica. O código escrito deve priorizar inteligibilidade, organização e resiliência. Eficiência e velocidade são considerações secundárias e, no geral, não devem se sobrepor à facilidade de leitura do código.</p>
+<ul>
+<li>Nunca usar <code>getwd()</code>, <code>setwd()</code> ou paths absolutos. Sempre usar paths relativos. Se necessário, usar o pacote <code>here</code> ou o pacote <code>fs</code> para escrever paths.</li>
+<li>Incluir pacotes com parcimônia e evitar conflitos entre funções. Evitar chamadas como <code>library(tidyverse)</code>. Evitar usar <code>data.table</code> e <code>dplyr</code> no mesmo projeto. Cada pacote carregado traz consigo potenciais conflitos de namespace e uma dependência adicional ao pipeline, i.e.&nbsp;cria uma vulnerabilidade que pode vir a quebrar no futuro.</li>
+<li>Evitar carregar um pacote inteiro para usar somente uma função. Quando possível carregar funções no R do mesmo modo como se importam funções no Python usando <code>import::from(pkg, fun)</code>.</li>
+<li>Usar a sintaxe <code>pkg::fun</code> quando necessário para evitar conflitos (e.g. <code>dplyr::filter</code>, <code>dplyr::select</code>, <code>janitor::clean_names</code>).</li>
+<li>Evitar cadeias longas de pipes. Via de regra, quebrar uma sequência de 5 pipes ou mais usando objetos intermediários.</li>
+<li>Evitar pipes que encadeiam objetos que foram significativamente transformados (joins, bind_rows, etc.). Sempre que possível incluir testes de unicidade e “sanidade” após essas transformações.</li>
+</ul>
+<p>É importante sempre usar o pacote <code>renv</code> ao final do projeto para gravar a versão de todos os pacotes utilizados. Além disso, sempre anotar a versão do R utilizada. Pipelines que são executados com frequência devem ser convertidos com o pacote <code>targets</code>. Notebooks como R Markdown, Quarto ou Jupyter Notebooks são ferramentas interessantes para garantir replicabilidade de estudos, mas podem se tornar inconvenientes em projetos grandes.</p>
+</section>
+</section>
+<section id="sec-controle-versao" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="sec-controle-versao"><span class="header-section-number">3.3</span> Controle de versão no GitHub</h2>
+<section id="sec-estrutura-repositorio" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="sec-estrutura-repositorio"><span class="header-section-number">3.3.1</span> Estrutura de repositório</h3>
+<p>O repositório GitHub do Portal Cidados hospeda os scripts de tratamento de dados e a documentação técnica. Nenhum dado bruto ou tratado deve ser armazenado no repositório. As regras de organização são:</p>
+<ul>
+<li>Cada fluxo de dados deve ter sua própria pasta dentro do repositório, seguindo a estrutura descrita na <a href="#sec-estrutura-pastas" class="quarto-xref">Seção&nbsp;3.1</a>.</li>
+<li>Todo repositório ou subpasta de fluxo deve conter um README.md com descrição do projeto, pré-requisitos e instruções de execução.</li>
+</ul>
+</section>
+</section>
+<section id="sec-fluxo-trabalho" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="sec-fluxo-trabalho"><span class="header-section-number">3.4</span> Fluxo de trabalho ideal</h2>
+<p>O fluxo de trabalho ideal para a criação ou atualização de uma base de dados combina os padrões de código e armazenamento descritos neste manual. De forma esquemática, o processo é:</p>
+<ul>
+<li><strong>Coleta.</strong> Dados brutos são recebidos da fonte (prefeitura, parceiro, portal de dados abertos) e armazenados localmente em <code>data-raw/</code>.</li>
+<li><strong>Processamento.</strong> Scripts em R/Python (versionados no GitHub) realizam importação, limpeza, transformação e exportação dos dados para múltiplos formatos.</li>
+<li><strong>Documentação.</strong> A documentação é gerada (idealmente de forma automatizada) e revisada.</li>
+<li><strong>Entrega.</strong> Dados tratados, documentação e metadados são entregues ao CDIA, que os publica no Dataverse (<a href="#sec-antes-entrega" class="quarto-xref">Seção&nbsp;2.5.5</a>).</li>
+<li><strong>Catalogação.</strong> A base é registrada na planilha do Catálogo e, quando aplicável, publicada no Catálogo de Dados do portal.</li>
+</ul>
+<p>A reprodutibilidade é o princípio central deste fluxo: qualquer membro da equipe, com acesso aos dados brutos e aos scripts versionados no GitHub, deve ser capaz de reproduzir integralmente o conjunto de dados publicado no Dataverse.</p>
+</section>
+</section>
+<section id="referências" class="level1 unnumbered">
+<h1 class="unnumbered">Referências</h1>
+<p>Apache Software Foundation. Apache Parquet Documentation. https://parquet.apache.org/docs/</p>
+<p>dados.gov.br. Portal Brasileiro de Dados Abertos. https://dados.gov.br/</p>
+<p>Dataverse Project. Dublin Core Metadata. https://guides.dataverse.org/en/latest/user/appendix.html</p>
+<p>DCAT-BR (2025). Perfil de Aplicação DCAT para Catálogos de Dados no Brasil. https://dcat-br.github.io/dcat-br/</p>
+<p>FAPESP. Open Science @ FAPESP. https://www.fapesp.br/openscience/</p>
+<p>Gentzkow, M., Shapiro, J. M. (2014). Code and Data for the Social Sciences: A Practitioner’s Guide. https://web.stanford.edu/~gentzkow/research/CodeAndData.pdf</p>
+<p>Herndon, T., Ash, M., Pollin, R. (2014). Does high public debt consistently stifle economic growth? A critique of Reinhart and Rogoff. Cambridge Journal of Economics, 38(2), 257–279. https://doi.org/10.1093/cje/bet075</p>
+<p>King, G. (2007). An Introduction to the Dataverse Network as an Infrastructure for Data Sharing. Sociological Methods &amp; Research, 36(2), 173–199. https://doi.org/10.1177/0049124107306660</p>
+<p>Landau, W. M. (2021). The targets R package: a dynamic Make-like function-oriented pipeline toolkit for reproducibility and high-performance computing. Journal of Open Source Software, 6(57), 2959. https://doi.org/10.21105/joss.02959</p>
+<p>Landau, W. M. (2025). The {targets} R Package User Manual. https://books.ropensci.org/targets/</p>
+<p>OGC (2024). OGC GeoPackage Encoding Standard, versão 1.4.0 (OGC 12-128r19). https://docs.ogc.org/is/12-128r19/12-128r19.html</p>
+<p>OGC. GeoParquet Specification, versão 1.1.0. https://geoparquet.org/releases/v1.1.0/</p>
+<p>Pebesma, E. (2018). Simple Features for R: Standardized Support for Spatial Vector Data. The R Journal, 10(1), 439–446. https://doi.org/10.32614/RJ-2018-009</p>
+<p>Rodrigues, B. (2023). Building Reproducible Analytical Pipelines with R. https://raps-with-r.dev/</p>
+<p>W3C (2024). Data Catalog Vocabulary (DCAT) — Version 3. https://www.w3.org/TR/vocab-dcat-3/</p>
+<p>Wickham, H. (2014). Tidy Data. Journal of Statistical Software, 59(10). https://doi.org/10.18637/jss.v059.i10</p>
+<p>Wickham, H. The tidyverse style guide. https://style.tidyverse.org/</p>
+<p>Wilkinson, M. D. et al.&nbsp;(2016). The FAIR Guiding Principles for scientific data management and stewardship. Scientific Data, 3, 160018. https://doi.org/10.1038/sdata.2016.18</p>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Notas de rodapé</h2>
+
+<ol>
+<li id="fn1"><p><a href="https://www.fapesp.br/openscience/" class="uri">https://www.fapesp.br/openscience/</a> (consultado em 2026/05/14).<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>Link: <a href="https://github.com/inspercidades/" class="uri">https://github.com/inspercidades/</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Link: <a href="https://dataverse.datascience.insper.edu.br" class="uri">https://dataverse.datascience.insper.edu.br</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://dataverse.org/" class="uri">https://dataverse.org/</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><a href="https://dataverse.datascience.insper.edu.br/" class="uri">https://dataverse.datascience.insper.edu.br/</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>Infelizmente, existe uma ambiguidade na taxonomia visto que um repositório “Dataverse” é um conjunto de “dataverses”.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><a href="https://github.com/inspercidades/" class="uri">https://github.com/inspercidades/</a><a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>Formalmente, vamos aderir ao termo “distribuição” (Distribution) para nos referir aos diferentes formatos de uma mesma base de dados.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>A hierarquia proposta é compatível com o perfil brasileiro (DCAT-BR), ainda que este não incorpore explicitamente a classe DatasetSeries.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>Ex: SIDRA/IBGE, dados.gov.br e Base dos Dados.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><a href="https://github.com/inspercidades/utilscidados" class="uri">https://github.com/inspercidades/utilscidados</a><a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p>Até o presente momento, nenhuma base de dados foi grande o suficiente para justificar o particionamento. Caso seja necessário particionar a base, recomenda-se o uso de variáveis intuitivas como “ano”, “ano/mês” ou “local”. Além disso, o arquivo final deve ser zipado para não poluir a entrada no Dataverse.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p>Seguindo as recomendações acima, o nosso arquivo sempre estará propriamente formatado. Portanto, sempre que fizermos o upload de um arquivo .csv ele será convertido para .tab.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><a href="https://guides.dataverse.org/en/latest/user/dataset-management.html#metadata-supported" class="uri">https://guides.dataverse.org/en/latest/user/dataset-management.html#metadata-supported</a><a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p>Vale notar que fazemos o link somente às bases de dados limpas, armazenadas e distribuídas no Dataverse. Mesmo que uma base auxiliar tenha sido utilizada em uma história, ela não deve aparecer aqui.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
